@@ -1,0 +1,10 @@
+# Install the intended PyTorch/torchvision wheels for your CPU or CUDA first.
+# pyproject.toml pins inference dependencies and includes the built-in evaluation
+# metrics (SciPy for SSIM and LPIPS for AlexNet/VGG). PEFT needs transformers
+# and Diffusers 0.25.0 needs huggingface-hub <0.26 for cached_download.
+.[train]
+
+# The train extra adds BasicSR and OpenCV for online degradation.
+# For inference and built-in metrics only: pip install .
+# For optional IQA metrics and FID: pip install ".[eval]"
+# timm is optional and is installed by pyiqa when needed.

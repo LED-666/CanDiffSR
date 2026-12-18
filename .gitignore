@@ -1,0 +1,31 @@
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+.vscode/
+.idea/
+.DS_Store
+
+# Pretrained weights, symlinks, and caches (never commit large weights to GitHub)
+preset/models/*
+!preset/models/README.md
+preset/dataset/*.txt
+
+# Training runs, logs, and outputs
+experiments/
+outputs/
+logs/
+*.pkl
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# Architecture figure and other repository artwork
+!assets/*.png

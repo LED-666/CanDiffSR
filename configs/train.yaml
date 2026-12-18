@@ -1,0 +1,64 @@
+# Final CanDiffSR (SymmetricCoVA) single-GPU training configuration.
+# Paths are relative to the repository root by default.
+
+# External pretrained base assets (see preset/models/README.md)
+pretrained_model_path: preset/models/stable-diffusion-2-1-base
+dinov3_repo: dinov3
+dinov3_convnext_weights: preset/models/dinov3_convnext_large_pretrain_lvd1689m-61fa432d.pth
+cache_dir: preset/models/cache
+
+# Dataset & online degradation
+train_hr_dir: null
+dataset_txt_paths: preset/dataset/train_HR.txt
+deg_file_path: configs/degradation.yaml
+resolution: 512
+scale: 4
+dino_image_size: 256
+
+# Final SymmetricCoVA architecture
+lora_rank_unet: 8
+lora_rank_vae: 8
+cova_hidden_dim: 128
+projector_hidden_dim: 256
+projector_max_residual_scale: 0.25
+timestep: 1
+
+# Optimization & schedule (100,000 updates for main model; 20,000 for ablations)
+output_dir: experiments/train
+max_train_steps: 100000
+seed: 123
+deterministic_degradation_seed: 20260818
+train_batch_size: 2
+gradient_accumulation_steps: 2
+mixed_precision: fp16
+gradient_checkpointing: true
+allow_tf32: true
+dataloader_num_workers: 8
+dataloader_prefetch_factor: 2
+dataloader_persistent_workers: true
+dataloader_pin_memory: true
+dataloader_non_blocking: true
+save_every: 5000
+log_every: 100
+max_grad_norm: 1.0
+
+# Learning rates
+learning_rate: 0.00005
+vae_lora_lr: 0.00001
+dinogan_learning_rate: 0.00001
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_weight_decay: 0.01
+adam_epsilon: 1.0e-8
+
+# Loss weights & warmups
+lambda_l2: 1.0
+lambda_lpips: 2.0
+lambda_vae_canonical: 1.0
+lambda_cvc: 0.1
+lambda_dinogan: 0.05
+lpips_start_step: 0
+lpips_warmup_steps: 5000
+dinogan_start_step: 10000
+dinogan_warmup_steps: 5000
+dinogan_real_label: 0.8

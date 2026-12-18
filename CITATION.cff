@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use CanDiffSR, please cite this software using the metadata below."
+title: "CanDiffSR: Canonical Observation-Anchored One-Step Diffusion for Remote Sensing Image Super-Resolution"
+type: software
+authors:
+  - given-names: Yide
+    family-names: Liu
+  - given-names: Qiaoyuan
+    family-names: Liu
+  - given-names: Hui
+    family-names: Che
+  - given-names: Zhouchang
+    family-names: Chen
+  - given-names: Chongzhuo
+    family-names: Xiao
+  - given-names: Haijiang
+    family-names: Sun
+    email: sunhj@ciomp.ac.cn
+abstract: >-
+  CanDiffSR is the implementation of Canonical Observation-Anchored One-Step
+  Diffusion for Remote Sensing Image Super-Resolution. The project affiliations
+  are Changchun Institute of Optics, Fine Mechanics and Physics, Chinese Academy
+  of Sciences, Changchun 130033, China, and University of Chinese Academy of
+  Sciences, Beijing 100049, China.
+license: MIT
+version: 0.1.0
+repository-code: "https://github.com/LED-666/CanDiffSR"
